@@ -1,5 +1,3 @@
-# Personal website
+# Quantix
 
-A lightweight, responsive, static Persian website. Update `index.html` to add biography and project information. No dependencies or build step.
-
-GitHub Pages: publish from the root of the main branch.
+A static Persian portfolio with five pages, local Vazirmatn font, responsive layout and editable content. Publish from the root of the main branch. Contact links and form submission remain inactive until configured.
