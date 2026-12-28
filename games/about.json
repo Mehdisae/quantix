@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "content_version": 1,
+  "updated_at": "2026-12-28",
+  "studio": {
+    "name": "Quantix",
+    "name_fa": "کوانتیکس",
+    "website": "https://mehdisae.github.io/quantix/",
+    "about": {
+      "fa": "کوانتیکس فضایی برای معرفی فعالیت‌ها در زمینه برنامه‌نویسی، بازی‌سازی اندروید و طراحی وب است. اطلاعات و راه‌های ارتباطی این بخش به‌روزرسانی می‌شود.",
+      "en": "Quantix is a space for sharing software development, Android game development, and web design activities."
+    }
+  },
+  "contacts": {
+    "telegram": null,
+    "linkedin": null,
+    "instagram": null,
+    "email": null,
+    "phone": null,
+    "github": null
+  },
+  "games": []
+}

@@ -1,0 +1,1 @@
+(function(){try{var value=localStorage.getItem('quantix-theme');var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=(value==='light'||value==='dark')?value:(dark?'dark':'light');}catch(e){document.documentElement.dataset.theme='dark';}})();
