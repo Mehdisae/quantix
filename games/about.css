@@ -236,3 +236,15 @@ html[data-theme=light] #qx h1.qx-brand-slogan{color:var(--ink)}
 #qx .qx-brand-footer{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:0 24px 28px;text-align:center;display:grid;gap:7px;color:#e3eaff}
 #qx .qx-brand-footer strong{font-family:SpaceGrotesk,sans-serif;font-size:clamp(14px,2.4vw,19px);line-height:1.5;color:#8be8e2}
 #qx .qx-brand-footer span{font-family:Vazirmatn,sans-serif;font-size:13px;color:#c4cde4;line-height:1.75}
+/* A quiet, pearlescent celestial backdrop exclusively for the light theme. */
+html[data-theme="light"] #qx {
+  background:
+    radial-gradient(ellipse 58% 360px at 50% 145px, #e4f4f5 0%, transparent 100%),
+    radial-gradient(ellipse 46% 530px at 100% 370px, #ede8fb 0%, transparent 100%),
+    linear-gradient(180deg, #fbfcff 0%, #f3f6fa 52%, #f7f8fd 100%);
+}
+/* Keep the existing galaxy as a whisper of texture, without busy light-mode effects. */
+html[data-theme="light"] #qx .cos { opacity: .16; }
+html[data-theme="light"] #qx .cos > .gx { opacity: .65; }
+html[data-theme="light"] #qx .cos > .me { display: none; }
+html[data-theme="light"] #qx .cos > .tw { animation: none; opacity: .45; }
