@@ -52,7 +52,7 @@ function moon(t){
 var c=mc,g;if(M.abs(root.clientWidth-mw0)>2)moon0();
 c.setTransform(md,0,0,md,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,MW,MH);
 rk.forEach(function(e){
-var th=((e.s+40*t)%MP)/MR,p=M.sqrt(MR*MR-e.x*e.x),u=p*M.cos(th),f=p*M.sin(th)/MR,a=e.a;
+var th=(((e.s+40*t)%MP+MP)%MP)/MR,p=M.sqrt(MR*MR-e.x*e.x),u=p*M.cos(th),f=p*M.sin(th)/MR,a=e.a;
 if(u+20>MR)if(.02>f)return;
 c.save();c.translate(MW/2+e.x,MR-u);c.rotate(M.atan2(e.x,u));c.scale(1,f);
 function o(y,r,s){c.fillStyle=s;c.beginPath();c.arc(0,y,r,0,TAU);c.fill()}
@@ -109,7 +109,7 @@ A[0].setAttribute('d','M'+p(19,66)+'L'+p(mix(x,19,.24),mix(y,66,.24))+'Q'+p(x,y)
 A[1].setAttribute('transform','translate('+p(X,Y)+') rotate('+(-z*c*180/M.PI).toFixed(1)+') scale('+(1-.07*F).toFixed(3)+')');
 A[2].setAttribute('transform','translate(3 3) rotate(-50) scale('+f.toFixed(2)+')')}
 function walk(n){
-var u=n/1960%1,c=M.cos(TAU*(u-.3)),b=M.cos(2*TAU*(u-.3));
+var u=((n/1960)%1+1)%1,c=M.cos(TAU*(u-.3)),b=M.cos(2*TAU*(u-.3));
 LG.forEach(function(g,i){
 var v=(u+i*.5)%1,w=clamp((v-.58)/.42,0,1),s=M.pow(M.sin(M.PI*M.pow(w,.8)),1.3),y=.58>v?mix(-2.4,2.2,v/.58):mix(2.2,-2.4,ease(w));
 g[0].setAttribute('transform','translate('+((i?-1:1)*(.5*s-.3)-1.1*c).toFixed(2)+' '+(y-12.5*s).toFixed(2)+')');
@@ -118,10 +118,29 @@ g[2].setAttribute('opacity',ease(s*1.5).toFixed(2))});
 WK.setAttribute('transform','translate('+(-1.9*c).toFixed(2)+' '+(.6-1.7*b).toFixed(2)+') rotate('+(-1.4*c).toFixed(2)+' 160 112)');
 SH.setAttribute('rx',(33+1.6*b).toFixed(1));
 limb(AR,1,hv,M.cos(TAU*u),n);limb(AL,-1,0,-M.cos(TAU*u),n)}
-function tick(n){if(!seen||!motionAllowed()){going=false;return}if(motionAllowed()){moon(n/1000);walk(n)}requestAnimationFrame(tick)}
+// A continuous signed clock reverses both the terrain and gait without restarting them.
+// The astronaut travels between the moon's bright limb and shadowed foreground.
+var moonClock=0,walkClock=0,lunarLast=0,lunarDepth=null;
+function lunarLimit(){return clamp(root.clientWidth*.16,48,72)}
+function walkingToShadow(){return D.documentElement.dataset.theme==='light'}
+function lunarTarget(){return walkingToShadow()?lunarLimit():0}
+function paintLunarDepth(){SC.style.setProperty('--qx-walk-offset',lunarDepth.toFixed(2)+'px')}
+function tick(n){
+  if(!seen||!motionAllowed()){going=false;lunarLast=0;return}
+  var dt=lunarLast?M.min(.05,(n-lunarLast)/1000):0, direction=walkingToShadow()?-1:1, goal=lunarTarget();
+  lunarLast=n;
+  if(lunarDepth===null)lunarDepth=direction<0?0:lunarLimit();
+  lunarDepth=clamp(lunarDepth+clamp(goal-lunarDepth,-14*dt,14*dt),0,lunarLimit());
+  paintLunarDepth();
+  moonClock+=direction*dt;walkClock+=direction*dt*1000;
+  moon(moonClock);walk(walkClock);
+  requestAnimationFrame(tick)
+}
+// Start from the opposite side before the section enters the viewport.
+if(motionAllowed()){lunarDepth=walkingToShadow()?0:lunarLimit();paintLunarDepth()}
 function look(v){seen=v;if(v)if(!going){going=true;requestAnimationFrame(tick)}}
 if(window.IntersectionObserver)new IntersectionObserver(function(a){look(a[a.length-1].isIntersecting)},{rootMargin:'180px'}).observe(q('.call'));else look(true);
-D.addEventListener('qx-motion',function(){if(motionAllowed()&&seen)look(true)});D.addEventListener('visibilitychange',function(){if(motionAllowed()&&seen)look(true)});
+D.addEventListener('qx-motion',function(){if(!motionAllowed()){lunarLast=0;lunarDepth=lunarTarget();paintLunarDepth()}else if(seen)look(true)});D.addEventListener('visibilitychange',function(){if(motionAllowed()&&seen)look(true)});
 function run(){
 if(busy)return;
 if(!motionAllowed())return;

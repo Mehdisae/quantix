@@ -248,3 +248,11 @@ html[data-theme="light"] #qx .cos { opacity: .16; }
 html[data-theme="light"] #qx .cos > .gx { opacity: .65; }
 html[data-theme="light"] #qx .cos > .me { display: none; }
 html[data-theme="light"] #qx .cos > .tw { animation: none; opacity: .45; }
+
+/* Lunar journey: bright horizon at the rim, darker terrain towards the foreground. */
+#qx .scn{--qx-moon-depth:0px;transform:translateY(var(--qx-walk-offset,var(--qx-moon-depth)));pointer-events:none}
+html[data-theme="light"] #qx .scn{--qx-moon-depth:clamp(48px,16vw,72px)}
+#qx .qx-moon-visor{opacity:0;transition:opacity .3s ease}
+html[data-theme="light"] #qx .qx-moon-visor{opacity:1}
+html[data-motion="off"] #qx .scn{transform:translateY(var(--qx-moon-depth))}
+@media(prefers-reduced-motion:reduce){#qx .scn{transform:translateY(var(--qx-moon-depth))}}
