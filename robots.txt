@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mehdisae.github.io/quantix/sitemap.xml
