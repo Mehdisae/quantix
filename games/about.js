@@ -4,9 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const root = document.documentElement, page = q('#qx'), params = new URLSearchParams(location.search);
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const write = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
-  let lang = (params.get('lang') || read('quantix-about-lang')) === 'en' ? 'en' : 'fa';
-  let theme = read('quantix-theme');
-  if(theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  let lang = (params.get('lang') || read('quantix-language') || read('quantix-about-lang')) === 'en' ? 'en' : 'fa';
+  let theme = read('quantix-theme-mode') || read('quantix-theme');
+  if(theme !== 'light' && theme !== 'dark') theme = 'system';
+  const preferred=matchMedia('(prefers-color-scheme: dark)');
   let data = null;
   try { data = JSON.parse(q('#qx-fallback').textContent); } catch {}
   const t = (fa,en) => lang === 'en' ? en : fa;
@@ -15,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const https = v => { try { const u=new URL(v); return u.protocol==='https:' ? u.href : null; } catch { return null; } };
   const link = (selector,url) => { const a=q(selector); if(a) { if(url) {a.href=url;a.hidden=false;} else {a.removeAttribute('href');a.hidden=true;} } };
   const contactText = (selector,label,value) => { const a=q(selector); if(!a) return; const svg=a.querySelector('svg'); const span=document.createElement('span'); span.textContent=label; if(value){const b=document.createElement('bdi');b.textContent=value;span.append(b);} a.replaceChildren(...(svg?[svg]:[]),span); };
-  function paintTheme(){root.dataset.theme=theme;q('#qx-theme').textContent=theme==='dark'?'☀':'☾';q('#qx-theme').setAttribute('aria-label',t('تغییر تم','Change theme'));}
+  function paintTheme(){root.dataset.theme=theme==='system'?(preferred.matches?'dark':'light'):theme;q('#qx-theme').textContent=theme==='system'?'◉':theme==='dark'?'☀':'☾';q('#qx-theme').setAttribute('aria-label',t('تغییر تم','Change theme'));}
   function render(){
     root.lang=page.lang=lang;root.dir=lang==='en'?'ltr':'rtl';q('#qx-language').textContent=lang==='en'?'FA':'EN';
     q('#qx-language').setAttribute('aria-label',t('نمایش انگلیسی','Show Persian'));
@@ -50,9 +51,10 @@ document.addEventListener('DOMContentLoaded', () => {
     link('.ways .tg',https(data.contacts?.telegram));contactText('.ways .tg',t('انتقاد، راهنمایی، پیشنهاد و شکایات','Feedback, suggestions and support'));
     link('.ways .li',https(data.contacts?.linkedin));contactText('.ways .li',t('لینکدین: ','LinkedIn: '),data.contacts?.linkedin?.split('/').filter(Boolean).pop());
   }
-  q('#qx-language').addEventListener('click',()=>{lang=lang==='en'?'fa':'en';write('quantix-about-lang',lang);render();});
-  q('#qx-theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';write('quantix-theme',theme);paintTheme();});
+  q('#qx-language').addEventListener('click',()=>{lang=lang==='en'?'fa':'en';write('quantix-about-lang',lang);write('quantix-language',lang);render();});
+  q('#qx-theme').addEventListener('click',()=>{theme=theme==='system'?'dark':theme==='dark'?'light':'system';write('quantix-theme-mode',theme);write('quantix-theme',theme);paintTheme();});
   try{const cached=JSON.parse(read('quantix-about-cache-v1'));if(cached?.schema_version===1&&cached.content_version>=(data?.content_version||0))data=cached;}catch{}
+  preferred.addEventListener('change',paintTheme);
   render();
   (async()=>{const url=new URL('about.json',location.href);url.searchParams.set('_',Date.now());const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const fresh=await r.json();if(fresh.schema_version!==1||!fresh.studio||!Array.isArray(fresh.games))throw Error('Invalid data');data=fresh;write('quantix-about-cache-v1',JSON.stringify(fresh));render();})().catch(()=>{});
 });
