@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "content_version": 2,
+  "content_version": 3,
   "updated_at": "2026-12-29",
   "studio": {
-    "name": "Quantix",
-    "name_fa": "کوانتیکس",
+    "name": "QUMIX",
+    "name_fa": "کیومیکس",
     "website": "https://mehdisae.github.io/quantix/",
     "about": {
       "fa": "یک شرکت کوچک و یک تیم برنامه‌نویسی هستیم. سال ۲۰۲۶ کارمان را با ساخت اپلیکیشن موبایل اندروید شروع کردیم.",
@@ -13,7 +13,47 @@
     "tagline": {
       "fa": "برنامه‌نویسی اندروید، هوش مصنوعی و اتوماسیون. پروژهٔ سفارشی هم می‌گیریم.",
       "en": "Android development, artificial intelligence and automation. We also take custom projects."
-    }
+    },
+    "slogan": {
+      "fa": "فراتر از ممکن‌ها",
+      "en": "Beyond the Possible"
+    },
+    "slogan_secondary": {
+      "fa": "کوانتوم ذهن‌ها را متحد می‌کند و الهام‌بخش برتری است.",
+      "en": "Quantum Unites Minds, Inspires eXcellence."
+    },
+    "meaning": [
+      {
+        "letter": "Q",
+        "en": "Quantum",
+        "fa": "کوانتوم"
+      },
+      {
+        "letter": "U",
+        "en": "Universe",
+        "fa": "جهان بی‌انتها"
+      },
+      {
+        "letter": "M",
+        "en": "Mind",
+        "fa": "ذهن و خلاقیت"
+      },
+      {
+        "letter": "I",
+        "en": "Innovation",
+        "fa": "نوآوری"
+      },
+      {
+        "letter": "X",
+        "en": "Unknown / X Factor",
+        "fa": "ناشناخته‌ها و عامل تمایز"
+      }
+    ],
+    "meaning_summary": {
+      "fa": "QUMIX ترکیبی از QU (Quantum) و MIX است؛ تلفیق فناوری، هوش و خلاقیت.",
+      "en": "QUMIX blends QU (Quantum) and MIX: a fusion of technology, intelligence and creativity."
+    },
+    "domain": "qumix.ir"
   },
   "contacts": {
     "telegram": "https://t.me/mehdisaeediyar",
@@ -61,8 +101,8 @@
   "support": {
     "url": "https://reymit.ir/quantix",
     "title": {
-      "fa": "حمایت از کوانتیکس",
-      "en": "Support Quantix"
+      "fa": "حمایت از کیومیکس",
+      "en": "Support QUMIX"
     },
     "description": {
       "fa": "اگر کارمان را دوست دارید، با حمایتتان کمک کنید برنامه‌های بیشتری بسازیم.",

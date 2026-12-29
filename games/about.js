@@ -100,13 +100,13 @@
   }
   function render() {
     root.lang = page.lang = lang;root.dir=lang==='en'?'ltr':'rtl';page.dir=root.dir;
-    document.title=t('درباره ما | Quantix','About us | Quantix');
+    document.title=t('درباره ما | QUMIX','About us | QUMIX');
     qa('[data-fa][data-en]').forEach(el => {el.textContent=el.dataset[lang];});
     q('.qx-nav').setAttribute('aria-label',t('منوی سایت','Site navigation'));
     q('.qx-settings').setAttribute('aria-label',t('تنظیمات نمایش','Display settings'));
     q('#qx-language span').textContent=lang==='en'?'FA':'EN';
     const languageLabel=t('نمایش انگلیسی','Show Persian');q('#qx-language').setAttribute('aria-label',languageLabel);q('#qx-language').title=languageLabel;
-    q('.logo').setAttribute('aria-label',t('کوانتیکس، تیم هوش مصنوعی','Quantix AI Team'));
+    q('.logo').setAttribute('aria-label',t('کیومیکس','QUMIX'));
     paintTheme();paintMotion();
     set('#qx-about-heading',t('دربارهٔ ما','About us'));
     set('#qx-games-heading',t('برنامه‌های ما','Our apps'));

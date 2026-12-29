@@ -1,4 +1,4 @@
-/* Preserved Quantix custom galaxy, orbital logo and moon animation. */
+/* Preserved QUMIX custom galaxy, orbital logo and moon animation. */
 
 (function(){
 var D=document,root=D.getElementById('qx'),q=function(s){return D.querySelector('#qx '+s)},L=q('.logo'),K=q('.knob'),B=q('.fly'),M=Math,TAU=6.2832,C=q('.cos');
