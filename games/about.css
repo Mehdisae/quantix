@@ -249,45 +249,27 @@ html[data-theme="light"] #qx .cos > .gx { opacity: .65; }
 html[data-theme="light"] #qx .cos > .me { display: none; }
 html[data-theme="light"] #qx .cos > .tw { animation: none; opacity: .45; }
 
-/* Lunar journey: bright horizon at the rim, darker terrain towards the foreground. */
+/* Lunar journey: the astronaut faces the distant ridge in both themes. */
 #qx .scn{--qx-moon-depth:0px;transform:translateY(var(--qx-walk-offset,var(--qx-moon-depth)));pointer-events:none}
-html[data-theme="light"] #qx .scn{--qx-moon-depth:clamp(48px,16vw,72px)}
-#qx .qx-moon-visor{opacity:0;transition:opacity .3s ease}
-html[data-theme="light"] #qx .qx-moon-visor{opacity:1}
-html[data-motion="off"] #qx .scn{transform:translateY(var(--qx-moon-depth))}
-@media(prefers-reduced-motion:reduce){#qx .scn{transform:translateY(var(--qx-moon-depth))}}
+html[data-motion="off"] #qx .scn{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){#qx .scn{transform:translateY(0)}}
 
-/* Front-facing boots should never show their heel/sole tread to the viewer. */
-html[data-theme="light"] #qx .scn .so{visibility:hidden}
-
-/* Light theme: a clear lunar terminator behind the forward-facing astronaut.
-   The distant rim stays illuminated; the terrain towards the viewer is in shadow. */
-html[data-theme="light"] #qx {
-  --qx-lunar-shadow-depth: clamp(48px,16vw,72px);
-}
-html[data-theme="light"] #qx .scn {
-  --qx-moon-depth: var(--qx-lunar-shadow-depth);
-}
+/* Light theme: a shadowed far ridge ahead and sunlit lunar terrain behind.
+   The ground at contact links falls into shadow to preserve readability. */
 html[data-theme="light"] #qx .hor {
   background: radial-gradient(closest-side,
-    #090c1d calc(100% - var(--qx-lunar-shadow-depth) - 74px),
-    #101524 calc(100% - var(--qx-lunar-shadow-depth) - 25px),
-    #232a3c calc(100% - var(--qx-lunar-shadow-depth) - 7px),
-    #647084 calc(100% - var(--qx-lunar-shadow-depth) + 8px),
-    #c0c9d6 calc(100% - var(--qx-lunar-shadow-depth) + 22px),
-    #e5eaf2 calc(100% - 14px),
-    #f8faff 100%);
-  box-shadow: 0 -1px 4px #fff, 0 -6px 26px #becbdc66;
+    #090c1d calc(100% - 170px),
+    #101524 calc(100% - 142px),
+    #303b50 calc(100% - 116px),
+    #8492aa calc(100% - 97px),
+    #dce3ee calc(100% - 76px),
+    #c0cbd9 calc(100% - 56px),
+    #64738b calc(100% - 36px),
+    #263248 calc(100% - 20px),
+    #10182b 100%);
+  box-shadow: 0 -1px 3px rgba(24,33,54,.38), 0 -6px 24px rgba(72,86,126,.2);
 }
 html[data-theme="light"] #qx .hor::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  background: linear-gradient(90deg, #080b18cc 25%, #080b18a6 30%, transparent 43%, transparent 57%, #080b18a6 70%, #080b18cc 75%),
-    radial-gradient(closest-side,
-    #080b1880 calc(100% - var(--qx-lunar-shadow-depth) - 34px),
-    #080b184d calc(100% - var(--qx-lunar-shadow-depth) - 8px),
-    transparent calc(100% - var(--qx-lunar-shadow-depth) + 14px));
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(90deg,#080b18cc 25%,#080b18a6 30%,transparent 43%,transparent 57%,#080b18a6 70%,#080b18cc 75%);
 }

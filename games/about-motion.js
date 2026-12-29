@@ -108,42 +108,39 @@ function p(u,v){return (160+z*u).toFixed(1)+' '+v.toFixed(1)}
 A[0].setAttribute('d','M'+p(19,66)+'L'+p(mix(x,19,.24),mix(y,66,.24))+'Q'+p(x,y)+' '+p(mix(x,X,.25),mix(y,Y,.25))+'L'+p(X,Y));
 A[1].setAttribute('transform','translate('+p(X,Y)+') rotate('+(-z*c*180/M.PI).toFixed(1)+') scale('+(1-.07*F).toFixed(3)+')');
 A[2].setAttribute('transform','translate(3 3) rotate(-50) scale('+f.toFixed(2)+')')}
-function walk(n,front){
-// Time always advances; only the projected ground direction changes with the facing.
-var u=((n/1960)%1+1)%1,c=M.cos(TAU*(u-.3)),b=M.cos(2*TAU*(u-.3)),ground=front?-1:1;
+function walk(n){
+// A single rear-facing forward gait, independent of lighting.
+var u=((n/1960)%1+1)%1,c=M.cos(TAU*(u-.3)),b=M.cos(2*TAU*(u-.3));
 LG.forEach(function(g,i){
-var v=(u+i*.5)%1,w=clamp((v-.58)/.42,0,1),s=M.pow(M.sin(M.PI*M.pow(w,.8)),1.3),y=(.58>v?mix(-4.2,4.2,v/.58):mix(4.2,-4.2,ease(w)))*ground;
-// In either view, the planted foot tracks the terrain, the raised foot steps forward.
-var bootStretch=(front?.09:.28)*s;
+var v=(u+i*.5)%1,w=clamp((v-.58)/.42,0,1),s=M.pow(M.sin(M.PI*M.pow(w,.8)),1.3),y=(.58>v?mix(-4.2,4.2,v/.58):mix(4.2,-4.2,ease(w)));
+// The planted foot tracks the terrain, the raised foot steps forward.
+var bootStretch=.28*s;
 g[0].setAttribute('transform','translate('+((i?-1:1)*(.5*s-.3)-1.1*c).toFixed(2)+' '+(y-12.5*s).toFixed(2)+')');
 g[1].setAttribute('transform','translate(0 '+(-144*bootStretch).toFixed(2)+') scale(1 '+(1+bootStretch).toFixed(3)+')');
-g[2].setAttribute('opacity',front?'0':ease(s*1.5).toFixed(2))});
+g[2].setAttribute('opacity',ease(s*1.5).toFixed(2))});
 WK.setAttribute('transform','translate('+(-1.9*c).toFixed(2)+' '+(.6-1.7*b).toFixed(2)+') rotate('+(-1.4*c).toFixed(2)+' 160 112)');
 SH.setAttribute('rx',(33+1.6*b).toFixed(1));
-limb(AR,1,hv,ground*M.cos(TAU*u),n);limb(AL,-1,0,-ground*M.cos(TAU*u),n)}
-// Only the terrain projection changes sign; the forward stride clock never reverses.
-// The astronaut travels between the moon's bright limb and shadowed foreground.
+limb(AR,1,hv,M.cos(TAU*u),n);limb(AL,-1,0,-M.cos(TAU*u),n)}
+// Travel is always towards the far horizon; only CSS illumination changes.
 var moonClock=0,walkClock=0,lunarLast=0,lunarDepth=null;
 function lunarLimit(){return clamp(root.clientWidth*.16,48,72)}
-function walkingToShadow(){return D.documentElement.dataset.theme==='light'}
-function lunarTarget(){return walkingToShadow()?lunarLimit():0}
 function paintLunarDepth(){SC.style.setProperty('--qx-walk-offset',lunarDepth.toFixed(2)+'px')}
 function tick(n){
   if(!seen||!motionAllowed()){going=false;lunarLast=0;return}
-  var dt=lunarLast?M.min(.05,(n-lunarLast)/1000):0, direction=walkingToShadow()?-1:1, goal=lunarTarget();
+  var dt=lunarLast?M.min(.05,(n-lunarLast)/1000):0;
   lunarLast=n;
-  if(lunarDepth===null)lunarDepth=direction<0?0:lunarLimit();
-  lunarDepth=clamp(lunarDepth+clamp(goal-lunarDepth,-14*dt,14*dt),0,lunarLimit());
+  if(lunarDepth===null)lunarDepth=lunarLimit();
+  lunarDepth=clamp(lunarDepth-14*dt,0,lunarLimit());
   paintLunarDepth();
-  moonClock+=direction*dt;walkClock+=dt*1000;
-  moon(moonClock);walk(walkClock,walkingToShadow());
+  moonClock+=dt;walkClock+=dt*1000;
+  moon(moonClock);walk(walkClock);
   requestAnimationFrame(tick)
 }
-// Start from the opposite side before the section enters the viewport.
-if(motionAllowed()){lunarDepth=walkingToShadow()?0:lunarLimit();paintLunarDepth()}
+// Start in the near foreground before the section enters the viewport.
+if(motionAllowed()){lunarDepth=lunarLimit();paintLunarDepth()}
 function look(v){seen=v;if(v)if(!going){going=true;requestAnimationFrame(tick)}}
 if(window.IntersectionObserver)new IntersectionObserver(function(a){look(a[a.length-1].isIntersecting)},{rootMargin:'180px'}).observe(q('.call'));else look(true);
-D.addEventListener('qx-motion',function(){if(!motionAllowed()){lunarLast=0;lunarDepth=lunarTarget();paintLunarDepth()}else if(seen)look(true)});D.addEventListener('visibilitychange',function(){if(motionAllowed()&&seen)look(true)});
+D.addEventListener('qx-motion',function(){if(!motionAllowed()){lunarLast=0;lunarDepth=0;paintLunarDepth()}else if(seen)look(true)});D.addEventListener('visibilitychange',function(){if(motionAllowed()&&seen)look(true)});
 function run(){
 if(busy)return;
 if(!motionAllowed())return;
