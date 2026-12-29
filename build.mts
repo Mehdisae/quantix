@@ -6,7 +6,7 @@ type Localized = { fa: string; en: string };
 type Game = { id: string; name: string; name_en?: string; about: Localized; download_url: string; icon_url: string };
 type Studio = { name: string; name_fa: string; about: Localized; tagline: Localized; slogan: Localized; slogan_secondary: Localized; meaning: {letter:string;fa:string;en:string}[]; meaning_summary:Localized; domain:string; website: string };
 type Shared = { studio: Studio; contacts: Record<string,string|null>; games: Game[]; support: { url: string; title: Localized; description: Localized }; services: {id: string; title: Localized; description: Localized}[] };
-const base = 'https://mehdisae.github.io/quantix/';
+const base = 'https://qumix.ir/';
 const root = import.meta.dirname;
 const data = JSON.parse(readFileSync(resolve(root,'games/about.json'),'utf8')) as Shared;
 const esc=(x:unknown)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));

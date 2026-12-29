@@ -14,8 +14,8 @@ GitHub Pages can continue publishing from the `main` branch root: commit generat
 
 ## Game integration
 
-- Human-facing page: https://mehdisae.github.io/quantix/games/about.html
-- Public JSON: https://mehdisae.github.io/quantix/games/about.json
+- Human-facing page: https://qumix.ir/games/about.html
+- Public JSON: https://qumix.ir/games/about.json
 - Optional query `?game=ir.toopharzeh.game` (or another exact app id in JSON).
 - Change `games/about.json` to update centralized information, bump `content_version`, and update `updated_at`. The game page fetches the JSON with a cache bust and has a bundled offline fallback. Run `npm run build` to update static website project listings and fallback markup as needed. The fallback itself is embedded in game About HTML and should be refreshed when editing the shared JSON.
 - The JSON is public; never include secrets, passwords, API keys, or private data.
