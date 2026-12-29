@@ -256,3 +256,6 @@ html[data-theme="light"] #qx .scn{--qx-moon-depth:clamp(48px,16vw,72px)}
 html[data-theme="light"] #qx .qx-moon-visor{opacity:1}
 html[data-motion="off"] #qx .scn{transform:translateY(var(--qx-moon-depth))}
 @media(prefers-reduced-motion:reduce){#qx .scn{transform:translateY(var(--qx-moon-depth))}}
+
+/* Front-facing boots should never show their heel/sole tread to the viewer. */
+html[data-theme="light"] #qx .scn .so{visibility:hidden}
