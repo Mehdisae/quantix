@@ -12,7 +12,8 @@
   let lang = [params.get('lang'), read('quantix-language'), read('quantix-about-lang')].find(validLang) || 'fa';
   const validTheme = v => ['light', 'dark', 'system'].includes(v);
   let theme = [read('quantix-theme-mode'), read('quantix-theme')].find(validTheme) || 'system';
-  let motion = read('quantix-game-motion') === 'off' ? 'off' : 'on';
+  // Playback starts on every visit. Pausing applies only to the current page.
+  let motion = 'on';
   const scheme = matchMedia('(prefers-color-scheme: dark)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mediaListen = (m, f) => m.addEventListener ? m.addEventListener('change', f) : m.addListener(f);
@@ -125,7 +126,7 @@
   }
   q('#qx-language').addEventListener('click',()=>{lang=lang==='en'?'fa':'en';write('quantix-about-lang',lang);write('quantix-language',lang);render()});
   q('#qx-theme').addEventListener('click',()=>{theme=theme==='system'?'dark':theme==='dark'?'light':'system';write('quantix-theme-mode',theme);write('quantix-theme',theme);paintTheme()});
-  q('#qx-motion').addEventListener('click',()=>{motion=motion==='off'?'on':'off';write('quantix-game-motion',motion);paintMotion()});
+  q('#qx-motion').addEventListener('click',()=>{motion=motion==='off'?'on':'off';paintMotion()});
   mediaListen(scheme,paintTheme);mediaListen(reduced,paintMotion);
   render();
   (async()=>{
