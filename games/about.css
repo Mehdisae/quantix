@@ -259,3 +259,35 @@ html[data-motion="off"] #qx .scn{transform:translateY(var(--qx-moon-depth))}
 
 /* Front-facing boots should never show their heel/sole tread to the viewer. */
 html[data-theme="light"] #qx .scn .so{visibility:hidden}
+
+/* Light theme: a clear lunar terminator behind the forward-facing astronaut.
+   The distant rim stays illuminated; the terrain towards the viewer is in shadow. */
+html[data-theme="light"] #qx {
+  --qx-lunar-shadow-depth: clamp(48px,16vw,72px);
+}
+html[data-theme="light"] #qx .scn {
+  --qx-moon-depth: var(--qx-lunar-shadow-depth);
+}
+html[data-theme="light"] #qx .hor {
+  background: radial-gradient(closest-side,
+    #090c1d calc(100% - var(--qx-lunar-shadow-depth) - 74px),
+    #101524 calc(100% - var(--qx-lunar-shadow-depth) - 25px),
+    #232a3c calc(100% - var(--qx-lunar-shadow-depth) - 7px),
+    #647084 calc(100% - var(--qx-lunar-shadow-depth) + 8px),
+    #c0c9d6 calc(100% - var(--qx-lunar-shadow-depth) + 22px),
+    #e5eaf2 calc(100% - 14px),
+    #f8faff 100%);
+  box-shadow: 0 -1px 4px #fff, 0 -6px 26px #becbdc66;
+}
+html[data-theme="light"] #qx .hor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, #080b18cc 25%, #080b18a6 30%, transparent 43%, transparent 57%, #080b18a6 70%, #080b18cc 75%),
+    radial-gradient(closest-side,
+    #080b1880 calc(100% - var(--qx-lunar-shadow-depth) - 34px),
+    #080b184d calc(100% - var(--qx-lunar-shadow-depth) - 8px),
+    transparent calc(100% - var(--qx-lunar-shadow-depth) + 14px));
+}
