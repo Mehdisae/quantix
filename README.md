@@ -1,4 +1,4 @@
-# Quantix • v3
+# QUMIX • v3
 
 A bilingual, responsive static site for GitHub Pages. No server, database, or package dependencies are required for hosting. The source uses TypeScript for component-based static page generation and browser interaction; the generated HTML, CSS and JavaScript are already included in this repository.
 
