@@ -2,6 +2,7 @@
 // No Telegram credentials or submitted records are stored in this repository.
 const PATH='/api/course-registration';
 const ORIGIN='https://qumix.ir';
+const API_ORIGINS=new Set([ORIGIN,'https://register-api.qumix.ir','https://qumix-course-registration.mehdisaeidiyar.workers.dev']);
 const COURSE={
  prompt:'پرامپت‌نویسی',vibe:'وایب‌کدینگ',android:'ساخت اپلیکیشن اندروید',ios:'ساخت اپلیکیشن iOS',web:'طراحی و توسعه وب‌سایت',automation:'راه‌اندازی اتوماسیون',excel:'کار با هوش مصنوعی در اکسل',sheets:'گوگل شیت و هوش مصنوعی',apps_script:'برنامه‌نویسی Google Apps Script',forms:'ساخت فرم‌ها و وب‌اپ‌های هوشمند',dashboard:'ساخت داشبورد و گزارش‌های هوشمند',analysis:'تحلیل داده و گزارش‌گیری با هوش مصنوعی',productivity:'کاربرد هوش مصنوعی در کسب‌وکار',integration:'اتصال ابزارها، API و پیام‌رسان‌ها',other:'سایر'
 };
@@ -10,7 +11,8 @@ const ACCOUNT={none:'خیر',free:'بله، رایگان',paid:'بله، اشت�
 const DEVICE={phone:'فقط موبایل',desktop:'کامپیوتر یا لپ‌تاپ',both:'هر دو'};
 const FORMAT={online:'غیرحضوری (آنلاین)',academy:'حضوری در آموزشگاه',home:'حضوری در منزل',flexible:'توافقی'};
 const validKey=(obj,k)=>typeof k==='string'&&Object.hasOwn(obj,k);
-const reply=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}});
+const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store, private','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Access-Control-Allow-Origin':ORIGIN,'Vary':'Origin'};
+const reply=(value,status=200)=>new Response(JSON.stringify(value),{status,headers});
 const failure=(code,status)=>reply({ok:false,code},status);
 const configured=env=>Boolean(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID&&env.TURNSTILE_SECRET_KEY&&env.TURNSTILE_SITE_KEY);
 const clean=(value,max,required=false)=>{
@@ -51,7 +53,11 @@ function message(d,ref){
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
-  if(url.origin!==ORIGIN||url.pathname!==PATH)return failure('not_found',404);
+  if(!API_ORIGINS.has(url.origin)||url.pathname!==PATH)return failure('not_found',404);
+  if(request.method==='OPTIONS'){
+   if(request.headers.get('Origin')!==ORIGIN||!['POST','GET'].includes(request.headers.get('Access-Control-Request-Method')))return failure('origin',403);
+   return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Accept','Access-Control-Max-Age':'600'}});
+  }
   if(request.method==='GET')return configured(env)?reply({ready:true,siteKey:env.TURNSTILE_SITE_KEY}):reply({ready:false},503);
   if(request.method!=='POST')return failure('method',405);
   if(request.headers.get('Origin')!==ORIGIN)return failure('origin',403);

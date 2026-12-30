@@ -32,7 +32,7 @@ export const courseForm=()=>`
   <div class="reg-hero-art" aria-hidden="true"><img src="assets/qumix-brand-logo.png" alt="" width="1254" height="1254" decoding="async"></div>
 </section>
 <div class="reg-layout">
- <form id="course-form" class="reg-form" action="/api/course-registration" method="post">
+ <form id="course-form" class="reg-form" action="https://qumix-course-registration.mehdisaeidiyar.workers.dev/api/course-registration" method="post">
   <p class="reg-required">${t('موارد ستاره‌دار الزامی هستند.','Fields marked with * are required.')}</p>
   ${step('۱','مشخصات فردی','Personal details','اطلاعات لازم برای معرفی و پیگیری درخواست شما.','Basic information to follow up on your application.',`<div class="reg-grid">
   ${field('full_name','نام و نام خانوادگی *','Full name *',input('full_name','required maxlength="100" autocomplete="name"'))}

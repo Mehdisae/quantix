@@ -23,6 +23,10 @@ try{
  assert.equal((await worker.fetch(req({...data,format:''}),env)).status,400);
  assert.equal((await worker.fetch(req({...data,age:'999'}),env)).status,400);
  assert.equal((await worker.fetch(req(data,{Origin:'https://example.com'}),env)).status,403);
+ const api='https://register-api.qumix.ir/api/course-registration';
+ const preflight=await worker.fetch(new Request(api,{method:'OPTIONS',headers:{Origin:origin,'Access-Control-Request-Method':'POST'}}),env);
+ assert.equal(preflight.status,204);assert.equal(preflight.headers.get('Access-Control-Allow-Origin'),origin);
+ assert.equal((await worker.fetch(new Request(api),env)).status,200);
  assert.equal(sendCount,0);
  verdict=false;assert.equal((await worker.fetch(req(data),env)).status,403);assert.equal(sendCount,0);
  verdict=true;const success=await worker.fetch(req(data),env);assert.equal(success.status,200);assert.match((await success.json()).reference,/^QX-[A-F0-9]{8}$/);assert.equal(sendCount,1);
