@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "content_version": 3,
-  "updated_at": "2026-12-29",
+  "content_version": 4,
+  "updated_at": "2026-12-30",
   "studio": {
     "name": "QUMIX",
     "name_fa": "کیومیکس",
@@ -99,7 +99,7 @@
     }
   ],
   "support": {
-    "url": "https://reymit.ir/quantix",
+    "url": "https://reymit.ir/qumix",
     "title": {
       "fa": "حمایت از کیومیکس",
       "en": "Support QUMIX"
