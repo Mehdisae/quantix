@@ -6,7 +6,7 @@ const otherText=document.querySelector('#other_course');
 const courseError=document.querySelector('#course-error');
 const courses=[...form.querySelectorAll('[name="courses"]')];
 const lang=()=>document.documentElement.lang==='en'?'en':'fa';
-const endpoint='/api/course-registration';
+const endpoint='https://qumix-course-registration.mehdisaeidiyar.workers.dev/api/course-registration';
 const messages={
  checking:['در حال بررسی امکان ارسال…','Checking registration availability…'],
  offline:['ثبت‌نام آنلاین هنوز فعال نشده یا موقتاً در دسترس نیست. لطفاً بعداً مراجعه کنید.','Online registration is not available yet or is temporarily offline. Please try again later.'],
