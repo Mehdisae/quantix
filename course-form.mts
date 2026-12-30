@@ -43,7 +43,7 @@ export const courseForm=()=>`
   ${field('email','ایمیل (اختیاری)','Email (optional)',input('email','type="email" maxlength="120" autocomplete="email" dir="ltr"'))}
   ${field('telegram','نام کاربری تلگرام (اختیاری)','Telegram username (optional)',input('telegram','maxlength="35" autocomplete="off" dir="ltr" pattern="@?[A-Za-z0-9_]{5,32}"'))}
   </div><p class="reg-help reg-age-note">${t('برای متقاضیان زیر ۱۸ سال، والد یا سرپرست فرم را با مشخصات تماس خودش تکمیل کند.','For applicants under 18, a parent or guardian should fill in the form with their own contact information.')}</p>`)}
-  ${step('۲','انتخاب دوره','Course interests','یک یا چند موضوع مورد علاقه‌تان را انتخاب کنید.','Select one or more topics that interest you.',`<div class="reg-choices" id="course-choices">${courses.map(c=>checkbox(c[0],c[1],c[2])).join('')}</div>
+  ${step('۲','انتخاب دوره *','Course interests *','یک یا چند موضوع مورد علاقه‌تان را انتخاب کنید.','Select one or more topics that interest you.',`<div class="reg-choices" id="course-choices">${courses.map(c=>checkbox(c[0],c[1],c[2])).join('')}</div>
   <div id="course-other" hidden>${field('other_course','توضیح دوره مورد نظر *','Describe your preferred course *',text('other_course',false,300),true)}</div>
   <p id="course-error" class="reg-error" hidden role="alert"></p>`)}
   ${step('۳','تجربه و امکانات','Experience & tools','برای شناخت سطح فعلی و امکانات شما.','Help us understand your current skill level and tools.',`<div class="reg-grid">
