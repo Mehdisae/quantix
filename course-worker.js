@@ -15,6 +15,19 @@ const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':
 const reply=(value,status=200)=>new Response(JSON.stringify(value),{status,headers});
 const failure=(code,status)=>reply({ok:false,code},status);
 const configured=env=>Boolean(env.TELEGRAM_BOT_TOKEN&&env.TELEGRAM_CHAT_ID&&env.TURNSTILE_SECRET_KEY&&env.TURNSTILE_SITE_KEY);
+// Log only fixed diagnostic categories and HTTP status, never the bot token, chat ID, message, response text or error object.
+function telegramFailure(status,sent){
+ const code=Number(sent?.error_code)||status;
+ const description=typeof sent?.description==='string'?sent.description.toLowerCase():'';
+ let category='rejected';
+ if(code===401||code===404)category='invalid_bot_token';
+ else if(code===403)category='bot_forbidden_or_blocked';
+ else if(code===429)category='rate_limited';
+ else if(code===400&&description.includes('chat not found'))category='chat_not_found';
+ else if(code===400&&description.includes('chat_id'))category='invalid_chat_id';
+ else if(code===400&&description.includes('message'))category='message_rejected';
+ console.warn('course_registration_delivery_failed',{category,http_status:status});
+}
 const clean=(value,max,required=false)=>{
  if(typeof value!=='string'){if(required)throw Error('invalid');return ''}
  const s=value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim();
@@ -73,10 +86,10 @@ export default {
   try{
    const msg=message(data,reference);
    if(msg.length>4096)return failure('invalid',400);
-   const result=await fetch('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:env.TELEGRAM_CHAT_ID,text:msg,link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)});
+   const result=await fetch('https://api.telegram.org/bot'+String(env.TELEGRAM_BOT_TOKEN).trim()+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:String(env.TELEGRAM_CHAT_ID).trim(),text:msg,link_preview_options:{is_disabled:true}}),signal:AbortSignal.timeout(12000)});
    const sent=await result.json();
-   if(!result.ok||sent.ok!==true)return failure('delivery',502);
+   if(!result.ok||sent.ok!==true){telegramFailure(result.status,sent);return failure('delivery',502);}
    return reply({ok:true,reference});
-  }catch{return failure('delivery',502)}
+  }catch{console.warn('course_registration_delivery_failed',{category:'delivery_exception'});return failure('delivery',502)}
  }
 };
