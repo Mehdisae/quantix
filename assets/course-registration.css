@@ -46,3 +46,17 @@
 @media(max-width:850px){.reg-layout{grid-template-columns:1fr}.reg-aside{position:static;grid-row:2}.reg-aside-card{padding:21px}.reg-hero{border-radius:var(--r-lg)}}
 @media(max-width:540px){.reg-hero{gap:12px;padding:19px}.reg-hero-art{width:86px;border-radius:18px}.reg-hero h1{font-size:27px}.reg-hero .lead{font-size:14px}.reg-choices,.reg-grid{grid-template-columns:1fr;gap:12px}.reg-section{padding:15px}.reg-section legend{padding:0 5px}.reg-layout{gap:17px}}
 @media(max-width:360px){.reg-hero-art{display:none}}
+
+/* Validation feedback: visible in both themes without relying on color alone. */
+.reg-form{--reg-danger:#b42334;--reg-danger-soft:color-mix(in srgb,var(--reg-danger),transparent 93%)}
+[data-theme="dark"] .reg-form{--reg-danger:#ff8895;--reg-danger-soft:color-mix(in srgb,var(--reg-danger),transparent 91%)}
+.reg-field.reg-invalid label,.reg-field-error,.reg-choices.reg-invalid+.reg-error,.reg-consent.reg-invalid>label,#course-error{color:var(--reg-danger)}
+.reg-field.reg-invalid input,.reg-field.reg-invalid select,.reg-field.reg-invalid textarea,.reg-consent.reg-invalid{border-color:var(--reg-danger);background:var(--reg-danger-soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--reg-danger),transparent 85%)}
+.reg-field.reg-invalid :is(input,select,textarea):focus{border-color:var(--reg-danger);box-shadow:0 0 0 3px color-mix(in srgb,var(--reg-danger),transparent 70%)}
+.reg-field-error{font-size:13px;line-height:1.65;margin:0;font-weight:650}
+.reg-field-error[hidden],#course-error[hidden]{display:none}
+.reg-choices.reg-invalid{outline:2px solid var(--reg-danger);outline-offset:5px;border-radius:20px}
+.reg-choices.reg-invalid .reg-choice{border-color:var(--reg-danger);background:var(--reg-danger-soft)}
+.reg-consent.reg-invalid input{outline:2px solid var(--reg-danger);outline-offset:3px;border-radius:4px}
+.reg-status[data-state="error"]{color:var(--reg-danger);border-color:var(--reg-danger)}
+.reg-form :is(input,textarea,select){scroll-margin-block:120px}
